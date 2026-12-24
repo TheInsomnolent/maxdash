@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { NavLink, Route, Routes } from "react-router-dom";
 import { useData, RANGE_OPTIONS, type RangeKey } from "./store";
 import { create } from "zustand";
@@ -12,6 +12,8 @@ import { Records } from "./views/Records";
 import { Compare } from "./views/Compare";
 import { Tears } from "./views/Tears";
 import { CombatAchievements } from "./views/CombatAchievements";
+import { Wrapped } from "./views/Wrapped";
+import { wrappedYear } from "./wrapped";
 import { AccountBadge, type AccountType } from "./components/AccountBadge";
 import { LastScraped } from "./components/LastScraped";
 
@@ -55,6 +57,9 @@ export function App() {
   const hideInactive = useUI((s) => s.hideInactive);
   const setHideInactive = useUI((s) => s.setHideInactive);
 
+  // Lumby Wrapped only exists from Christmas Eve to New Year's Day.
+  const wrapped = useMemo(() => wrappedYear() != null, []);
+
   useEffect(() => {
     void load();
   }, [load]);
@@ -73,6 +78,7 @@ export function App() {
         <NavLink to="/records">Records</NavLink>
         <NavLink to="/tears">Tears</NavLink>
         <NavLink to="/compare">Compare</NavLink>
+        {wrapped && <NavLink to="/wrapped" className="nav-wrapped">Lumby Wrapped</NavLink>}
         <span className="spacer" />
         {index?.generatedAt && <LastScraped generatedAt={index.generatedAt} />}
         <div className="range-bar" title="Account-type filter">
@@ -131,6 +137,8 @@ export function App() {
             <Route path="/skills/:name" element={<SkillRace />} />
             <Route path="/players" element={<PlayerDetail />} />
             <Route path="/players/:rsn" element={<PlayerDetail />} />
+            {wrapped && <Route path="/wrapped" element={<Wrapped />} />}
+            {wrapped && <Route path="/wrapped/:rsn" element={<Wrapped />} />}
           </Routes>
         )}
       </main>

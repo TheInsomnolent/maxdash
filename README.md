@@ -41,6 +41,17 @@ npm run backfill -- --skip-temple         # WOM only
 The hourly snapshot job also runs a one-shot backfill the first time it sees
 a brand-new RSN, so adding a player to `data/players.json` is enough.
 
+## Lumby Wrapped
+
+From Christmas Eve to New Year's Day (viewer's local time) the dashboard gains a
+**Lumby Wrapped** tab: a Spotify Wrapped style, animated year in review for each
+tracked player (XP and levels gained, top skills, busiest month, streaks, new
+99s, Combat Achievements, and how they stacked up against the group). The player
+picker lists everyone in `data/players.json`, regardless of the account-type and
+inactive filters. Outside that window the tab and its routes are not rendered.
+
+Background music is "A Festive Party", streamed from the OSRS Wiki.
+
 ## Combat Achievements
 
 Each snapshot cycle also pulls Combat Achievements from RuneProfile:

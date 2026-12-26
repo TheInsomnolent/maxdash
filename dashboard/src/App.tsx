@@ -12,6 +12,8 @@ import { Records } from "./views/Records";
 import { Compare } from "./views/Compare";
 import { Tears } from "./views/Tears";
 import { CombatAchievements } from "./views/CombatAchievements";
+import { Bossing } from "./views/Bossing";
+import { CollectionLog } from "./views/CollectionLog";
 import { Wrapped } from "./views/Wrapped";
 import { wrappedYear } from "./wrapped";
 import { AccountBadge, type AccountType } from "./components/AccountBadge";
@@ -75,6 +77,8 @@ export function App() {
         <NavLink to="/milestones">Milestones</NavLink>
         <NavLink to="/goals">Goals</NavLink>
         <NavLink to="/combat-achievements">Combat achievements</NavLink>
+        <NavLink to="/bossing">Bossing</NavLink>
+        <NavLink to="/collection-log">Collection log</NavLink>
         <NavLink to="/records">Records</NavLink>
         <NavLink to="/tears">Tears</NavLink>
         <NavLink to="/compare">Compare</NavLink>
@@ -130,6 +134,8 @@ export function App() {
             <Route path="/milestones" element={<Milestones />} />
             <Route path="/goals" element={<Goals />} />
             <Route path="/combat-achievements" element={<CombatAchievements />} />
+            <Route path="/bossing" element={<Bossing />} />
+            <Route path="/collection-log" element={<CollectionLog />} />
             <Route path="/records" element={<Records />} />
             <Route path="/tears" element={<Tears />} />
             <Route path="/tears/:rsn" element={<Tears />} />

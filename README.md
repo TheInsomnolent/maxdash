@@ -5,7 +5,7 @@ OSRS group max race tracker. Hourly GitHub Action scrapes the OSRS Hiscores for 
 ## Layout
 
 - `scraper/` — Node TS script that fetches Hiscores + RuneProfile and appends snapshots.
-- `data/` — committed snapshot store. `players.json` (RSN list), `index.json` (latest meta), `<rsn>.json` (per-player rolling history), `ca/<rsn>.json` (per-player Combat Achievements), `combat-achievements.csv` (static task completion rates).
+- `data/` — committed snapshot store. `players.json` (RSN list), `index.json` (latest meta), `<rsn>.json` (per-player rolling history), `ca/<rsn>.json` (per-player Combat Achievements), `activities/<rsn>.json` (per-player boss kill counts and other Hiscores activities), `clog/<rsn>.json` (per-player collection log), `combat-achievements.csv` (static task completion rates).
 - `dashboard/` — Vite + React + TS dashboard (Recharts).
 - `.github/workflows/` — hourly snapshot cron + Pages deploy.
 
@@ -109,6 +109,67 @@ The tab's to-do list has two modes (remembered per browser):
   reward tier → monster → task blocks. Tier blocks run in unlock order,
   monsters within a block are ordered by their hardest task in that block
   (least-hard first), and tasks within a monster run easiest-first.
+
+## Bossing and the collection log
+
+### Where the data comes from
+
+| Data | Source | Who it covers |
+| --- | --- | --- |
+| Boss kill counts, clue scrolls, minigame scores, Collections Logged | OSRS Hiscores `activities` (the same response the XP snapshot already fetches) | Everyone |
+| Collection log, item by item | RuneProfile `GET /v1/accounts/:rsn/collection-log` | Players running the RuneProfile plugin |
+
+The Hiscores are the best source for kill counts: they're official, need no
+plugin, and cost no extra request. Their one blind spot is that a boss is only
+listed once the player passes its ranking threshold, so a missing kill count
+means "unknown", never zero. For the collection log the Hiscores only publish
+the number of slots filled, so the item-level log has to come from a plugin;
+RuneProfile is used because the Combat Achievements already depend on it.
+
+### Storage
+
+- `data/activities/<rsn>.json` holds the latest score per activity plus a
+  `history` in which each point lists only the scores that changed (the first
+  point is the full baseline). Scores are keyed by name because new bosses are
+  inserted mid-list.
+- `data/clog/<rsn>.json` holds the latest log plus a `history` of the obtained
+  count; each point after the baseline names the item ids that were newly
+  logged. Unlinked players are recorded with `status: "unlinked"`, exactly like
+  Combat Achievements.
+
+Both files are only rewritten when something changed, and a summary of each is
+mirrored onto the player's `index.json` entry.
+
+```sh
+npm run clog                      # refresh collection logs only (all players)
+npm run clog -- --player "Rsn"    # one player
+```
+
+### Bossing tab
+
+- **Active grinds** looks at the last 14 days of kill-count history. A boss
+  killed on 3 or more separate days is a grind; fewer is a visit. Days are used
+  rather than kills because kills aren't comparable between bosses. The first
+  time a boss appears on the Hiscores is never counted as kills gained.
+- **Boss kill counts** and **Clues, minigames and more** compare lifetime
+  scores across the group, with gains over the selected range in green.
+
+History starts at the first snapshot after this was deployed, so grinds need a
+few days of data before they show up.
+
+### Collection Log tab
+
+Shows slots filled overall and per tab, newly logged slots, every page with its
+items, and a **dry-meter**: for each missing boss unique, kills divided by the
+drop rate and the odds of still having nothing. Drops already logged far ahead
+of the odds are listed as **Spooned**.
+
+Drop rates live in `dashboard/src/data/dropRates.ts`, a hand-maintained table
+of off-task OSRS Wiki rates. It only covers bosses with a fixed per-kill
+chance; raids, Nex, the Nightmare and other bosses whose odds scale with points
+or contribution are left out because kill count alone doesn't describe them.
+Add a boss by adding an entry there; names must match the Hiscores activity
+and the collection log item.
 
 ## Notes
 

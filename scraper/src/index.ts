@@ -12,6 +12,16 @@ import {
 import { SKILLS } from "./skills.js";
 import { backfillPlayer } from "./backfill.js";
 import { snapshotCombatAchievements, type CaIndexEntry } from "./ca.js";
+import { snapshotCollectionLog, type ClogIndexEntry } from "./clog.js";
+import {
+  activitiesIndexEntry,
+  applyActivities,
+  readActivitiesFile,
+  rsnToActivitiesFile,
+  writeActivitiesFile,
+  type ActivitiesFile,
+  type ActivitiesIndexEntry,
+} from "./activities-store.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, "../../data");
@@ -37,6 +47,8 @@ interface IndexEntry {
   status: "ok" | "unranked" | "error";
   error?: string;
   ca?: CaIndexEntry;
+  clog?: ClogIndexEntry;
+  activities?: ActivitiesIndexEntry;
 }
 
 interface IndexFile {
@@ -82,10 +94,26 @@ async function main(): Promise<void> {
       }
     }
 
+    // Boss kill counts and other activity scores ride along on the same
+    // Hiscores response. A broken stored file is treated as absent so it
+    // can't take the XP snapshot down with it.
+    let activities: ActivitiesFile | null = null;
+    try {
+      activities = await readActivitiesFile(DATA_DIR, rsn);
+    } catch (err) {
+      console.warn(
+        `\n[snapshot] ignoring unreadable ${rsnToActivitiesFile(rsn)}: ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+
     try {
       const snap = await fetchHiscores(rsn);
       const appended = appendSnapshot(pf, ts, snap);
       await writePlayerFile(DATA_DIR, pf);
+
+      const merged = applyActivities(activities, rsn, ts, snap.activities);
+      if (merged.changed) await writeActivitiesFile(DATA_DIR, merged.file);
+      activities = merged.file;
 
       const overallXp = snap.xp[0] >= 0 ? snap.xp[0] : 0;
       const overallLevel = snap.level[0] >= 0 ? snap.level[0] : 0;
@@ -131,6 +159,9 @@ async function main(): Promise<void> {
       });
     }
 
+    const entry = entries.at(-1);
+    if (entry && activities) entry.activities = activitiesIndexEntry(activities);
+
     // Be polite to the Hiscores endpoint.
     await sleep(500);
 
@@ -139,8 +170,19 @@ async function main(): Promise<void> {
     // not an error.
     process.stdout.write(`[ca] ${rsn} ... `);
     const ca = await snapshotCombatAchievements(DATA_DIR, rsn, ts);
-    const entry = entries.at(-1);
     if (entry) entry.ca = ca;
+    await sleep(500);
+
+    // The collection log lives on the same RuneProfile account, so an
+    // unlinked CA lookup already tells us this one would 404 too.
+    process.stdout.write(`[clog] ${rsn} ... `);
+    const clog = await snapshotCollectionLog(
+      DATA_DIR,
+      rsn,
+      ts,
+      ca.status === "unlinked" ? (ca.error ?? "Account not found") : undefined,
+    );
+    if (entry) entry.clog = clog;
     await sleep(500);
   }
 

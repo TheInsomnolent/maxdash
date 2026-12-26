@@ -46,6 +46,69 @@ export interface CaFile {
   history: Array<{ t: string; points: number; completed: number[] }>;
 }
 
+/** Collection log summary carried on each index entry. */
+export interface ClogIndexEntry {
+  file: string;
+  status: CaStatus;
+  obtained: number;
+  total: number;
+  updatedAt: string;
+  error?: string;
+}
+
+export interface ClogItem {
+  /** OSRS item id. */
+  id: number;
+  name: string;
+  /** How many the player has logged; 0 = slot not obtained. */
+  quantity: number;
+}
+
+export interface ClogPage {
+  name: string;
+  obtained: number;
+  total: number;
+  items: ClogItem[];
+}
+
+export interface ClogTab {
+  name: string;
+  obtained: number;
+  total: number;
+  pages: ClogPage[];
+}
+
+export interface ClogFile {
+  rsn: string;
+  status: CaStatus;
+  updatedAt: string;
+  error?: string;
+  obtained: number;
+  total: number;
+  tabs: ClogTab[];
+  /** `items` lists the item ids first obtained at that point (absent on the baseline). */
+  history: Array<{ t: string; obtained: number; items?: number[] }>;
+}
+
+/** Hiscores activities summary carried on each index entry. */
+export interface ActivitiesIndexEntry {
+  file: string;
+  tracked: number;
+  updatedAt: string;
+}
+
+/**
+ * Non-skill Hiscores rows (boss kill counts, clues, minigames, ...). `scores`
+ * is the latest value per activity name; each history point holds only the
+ * scores that changed, with the first point acting as the baseline.
+ */
+export interface ActivitiesFile {
+  rsn: string;
+  updatedAt: string;
+  scores: Record<string, number>;
+  history: Array<{ t: string; d: Record<string, number> }>;
+}
+
 export interface IndexEntry {
   rsn: string;
   type: AccountType;
@@ -58,6 +121,8 @@ export interface IndexEntry {
   status: "ok" | "unranked" | "error";
   error?: string;
   ca?: CaIndexEntry;
+  clog?: ClogIndexEntry;
+  activities?: ActivitiesIndexEntry;
 }
 
 export interface IndexFile {
@@ -155,6 +220,48 @@ export const useCaData = create<CaState>((set, get) => ({
       set((st) => ({
         loading: { ...st.loading, [rsn]: false },
         errors: { ...st.errors, [rsn]: (err as Error).message },
+      }));
+    }
+  },
+}));
+
+// ----- boss kill counts + collection log -----
+
+interface JsonFilesState {
+  files: Record<string, unknown>;
+  loading: Record<string, boolean>;
+  errors: Record<string, string>;
+  /** Lazily fetch one data file by its `data/`-relative path; no-ops once loaded or in flight. */
+  loadFile: (path: string) => Promise<void>;
+}
+
+/**
+ * On-demand cache for the per-player activity and collection log files, keyed
+ * by path. Only the views that need them pay for the download.
+ */
+export const useJsonFiles = create<JsonFilesState>((set, get) => ({
+  files: {},
+  loading: {},
+  errors: {},
+  async loadFile(path) {
+    const s = get();
+    if (path in s.files || s.loading[path]) return;
+    set({ loading: { ...s.loading, [path]: true } });
+    try {
+      const file = await fetchJson<unknown>(path);
+      set((st) => {
+        const errors = { ...st.errors };
+        delete errors[path];
+        return {
+          files: { ...st.files, [path]: file },
+          loading: { ...st.loading, [path]: false },
+          errors,
+        };
+      });
+    } catch (err) {
+      set((st) => ({
+        loading: { ...st.loading, [path]: false },
+        errors: { ...st.errors, [path]: (err as Error).message },
       }));
     }
   },

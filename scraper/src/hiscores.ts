@@ -10,6 +10,18 @@ export interface HiscoresSnapshot {
   rank: number[];
   /** Level per skill, as reported by the API (Overall = total level). */
   level: number[];
+  /**
+   * Every non-skill Hiscores row (boss kill counts, clue scrolls, minigames,
+   * Collections Logged, ...) in the order the API returned them. `score` is
+   * -1 while the player is below the row's ranking threshold.
+   */
+  activities: HiscoresActivity[];
+}
+
+export interface HiscoresActivity {
+  name: string;
+  score: number;
+  rank: number;
 }
 
 export class HiscoresError extends Error {
@@ -37,6 +49,7 @@ export async function fetchHiscores(rsn: string): Promise<HiscoresSnapshot> {
   }
   const body = (await res.json()) as {
     skills: Array<{ id: number; name: string; rank: number; level: number; xp: number }>;
+    activities?: Array<{ id: number; name: string; rank: number; score: number }>;
   };
 
   const xp = new Array<number>(SKILLS.length).fill(-1);
@@ -52,7 +65,12 @@ export async function fetchHiscores(rsn: string): Promise<HiscoresSnapshot> {
     rank[idx] = s.rank;
     level[idx] = s.level;
   }
-  return { xp, rank, level };
+  const activities = (body.activities ?? []).map((a) => ({
+    name: a.name,
+    score: a.score,
+    rank: a.rank,
+  }));
+  return { xp, rank, level, activities };
 }
 
 /** Sleep helper to throttle between players. */

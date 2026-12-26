@@ -46,8 +46,8 @@ export class RuneProfileError extends Error {
   }
 }
 
-async function get<T>(rsn: string, suffix: string): Promise<T> {
-  const url = `${BASE}/${encodeURIComponent(rsn)}/combat-achievements${suffix}`;
+async function get<T>(rsn: string, resource: string): Promise<T> {
+  const url = `${BASE}/${encodeURIComponent(rsn)}/${resource}`;
   const res = await fetch(url, { headers: { "User-Agent": UA } });
   if (!res.ok) {
     let code: string | null = null;
@@ -68,16 +68,55 @@ async function get<T>(rsn: string, suffix: string): Promise<T> {
 export async function fetchCombatAchievements(
   rsn: string,
 ): Promise<RuneProfileCa> {
-  const tiers = await get<{ data: CaTierSummary[] }>(rsn, "");
+  const tiers = await get<{ data: CaTierSummary[] }>(rsn, "combat-achievements");
   const tasks = await get<{
     totalPoints: number;
     tierReached: string | null;
     data: CaTask[];
-  }>(rsn, "/tasks");
+  }>(rsn, "combat-achievements/tasks");
   return {
     tiers: tiers.data ?? [],
     tasks: tasks.data ?? [],
     totalPoints: tasks.totalPoints ?? 0,
     tierReached: tasks.tierReached ?? null,
+  };
+}
+
+export interface ClogItem {
+  /** OSRS item id. */
+  id: number;
+  name: string;
+  /** How many the player has logged; 0 = slot not obtained. */
+  quantity: number;
+}
+
+export interface ClogPage {
+  name: string;
+  obtained: number;
+  total: number;
+  items: ClogItem[];
+}
+
+export interface ClogTab {
+  name: string;
+  obtained: number;
+  total: number;
+  pages: ClogPage[];
+}
+
+export interface RuneProfileClog {
+  /** Unique slots obtained (items shared between pages count once). */
+  obtained: number;
+  total: number;
+  tabs: ClogTab[];
+}
+
+/** Fetch a player's full collection log, organised by tab and page. */
+export async function fetchCollectionLog(rsn: string): Promise<RuneProfileClog> {
+  const log = await get<Partial<RuneProfileClog>>(rsn, "collection-log");
+  return {
+    obtained: log.obtained ?? 0,
+    total: log.total ?? 0,
+    tabs: log.tabs ?? [],
   };
 }

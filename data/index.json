@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T02:47:44.899Z",
+  "generatedAt": "2026-12-26T03:14:02.542Z",
   "skills": [
     "Overall",
     "Attack",
@@ -35,7 +35,7 @@
       "totalXp": 265152267,
       "totalLevel": 2260,
       "skills99": 11,
-      "lastChecked": "2026-12-26T02:47:44.899Z",
+      "lastChecked": "2026-12-26T03:14:02.542Z",
       "lastChanged": "2026-12-26T02:47:44.899Z",
       "status": "ok",
       "activities": {
@@ -57,7 +57,7 @@
         "status": "ok",
         "obtained": 418,
         "total": 1738,
-        "updatedAt": "2026-12-26T02:47:44.899Z"
+        "updatedAt": "2026-12-26T03:14:02.542Z"
       }
     },
     {
@@ -67,7 +67,7 @@
       "totalXp": 25126529,
       "totalLevel": 1654,
       "skills99": 0,
-      "lastChecked": "2026-12-26T02:47:44.899Z",
+      "lastChecked": "2026-12-26T03:14:02.542Z",
       "lastChanged": "2026-10-05T05:34:12.519Z",
       "status": "ok",
       "activities": {
@@ -101,7 +101,7 @@
       "totalXp": 65771811,
       "totalLevel": 1938,
       "skills99": 0,
-      "lastChecked": "2026-12-26T02:47:44.899Z",
+      "lastChecked": "2026-12-26T03:14:02.542Z",
       "lastChanged": "2026-11-24T12:20:32.611Z",
       "status": "ok",
       "activities": {
@@ -133,12 +133,16 @@
       "type": "gim",
       "file": "iron_razekai.json",
       "totalXp": 255546219,
-      "totalLevel": 0,
-      "skills99": 0,
-      "lastChecked": "2026-12-26T02:47:44.899Z",
+      "totalLevel": 2251,
+      "skills99": 10,
+      "lastChecked": "2026-12-26T03:14:02.542Z",
       "lastChanged": "2026-12-26T01:12:55.445Z",
-      "status": "error",
-      "error": "502",
+      "status": "ok",
+      "activities": {
+        "file": "activities/iron_razekai.json",
+        "tracked": 70,
+        "updatedAt": "2026-12-26T03:14:02.542Z"
+      },
       "ca": {
         "file": "ca/iron_razekai.json",
         "status": "ok",
@@ -161,11 +165,12 @@
       "type": "gim",
       "file": "wuckedenergy.json",
       "totalXp": 314129757,
-      "totalLevel": 2305,
-      "skills99": 12,
-      "lastChecked": "2026-12-26T02:47:44.899Z",
+      "totalLevel": 0,
+      "skills99": 0,
+      "lastChecked": "2026-12-26T03:14:02.542Z",
       "lastChanged": "2026-11-06T10:13:24.461Z",
-      "status": "ok",
+      "status": "error",
+      "error": "502",
       "activities": {
         "file": "activities/wuckedenergy.json",
         "tracked": 66,
@@ -197,7 +202,7 @@
       "totalXp": 130503765,
       "totalLevel": 2028,
       "skills99": 6,
-      "lastChecked": "2026-12-26T02:47:44.899Z",
+      "lastChecked": "2026-12-26T03:14:02.542Z",
       "lastChanged": "2026-07-18T12:26:42.702Z",
       "status": "ok",
       "activities": {
@@ -231,7 +236,7 @@
       "totalXp": 60573759,
       "totalLevel": 1942,
       "skills99": 0,
-      "lastChecked": "2026-12-26T02:47:44.899Z",
+      "lastChecked": "2026-12-26T03:14:02.542Z",
       "lastChanged": "2026-11-15T10:11:54.765Z",
       "status": "ok",
       "activities": {
@@ -261,11 +266,12 @@
       "type": "gim",
       "file": "savage32fe.json",
       "totalXp": 19017142,
-      "totalLevel": 1539,
+      "totalLevel": 0,
       "skills99": 0,
-      "lastChecked": "2026-12-26T02:47:44.899Z",
+      "lastChecked": "2026-12-26T03:14:02.542Z",
       "lastChanged": "2026-04-28T08:48:50.741Z",
-      "status": "ok",
+      "status": "error",
+      "error": "502",
       "activities": {
         "file": "activities/savage32fe.json",
         "tracked": 10,

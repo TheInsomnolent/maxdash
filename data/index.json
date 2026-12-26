@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T02:16:27.248Z",
+  "generatedAt": "2026-12-26T02:47:44.899Z",
   "skills": [
     "Overall",
     "Attack",
@@ -32,13 +32,17 @@
       "rsn": "Insomnolennt",
       "type": "main",
       "file": "insomnolennt.json",
-      "totalXp": 265043625,
-      "totalLevel": 0,
-      "skills99": 0,
-      "lastChecked": "2026-12-26T02:16:27.248Z",
-      "lastChanged": "2026-12-25T15:11:13.836Z",
-      "status": "error",
-      "error": "502",
+      "totalXp": 265152267,
+      "totalLevel": 2260,
+      "skills99": 11,
+      "lastChecked": "2026-12-26T02:47:44.899Z",
+      "lastChanged": "2026-12-26T02:47:44.899Z",
+      "status": "ok",
+      "activities": {
+        "file": "activities/insomnolennt.json",
+        "tracked": 68,
+        "updatedAt": "2026-12-26T02:47:44.899Z"
+      },
       "ca": {
         "file": "ca/insomnolennt.json",
         "status": "ok",
@@ -47,6 +51,13 @@
         "completed": 264,
         "total": 655,
         "updatedAt": "2026-12-19T10:38:18.510Z"
+      },
+      "clog": {
+        "file": "clog/insomnolennt.json",
+        "status": "ok",
+        "obtained": 418,
+        "total": 1738,
+        "updatedAt": "2026-12-26T02:47:44.899Z"
       }
     },
     {
@@ -56,9 +67,14 @@
       "totalXp": 25126529,
       "totalLevel": 1654,
       "skills99": 0,
-      "lastChecked": "2026-12-26T02:16:27.248Z",
+      "lastChecked": "2026-12-26T02:47:44.899Z",
       "lastChanged": "2026-10-05T05:34:12.519Z",
       "status": "ok",
+      "activities": {
+        "file": "activities/sir_newtone.json",
+        "tracked": 3,
+        "updatedAt": "2026-12-26T02:47:44.899Z"
+      },
       "ca": {
         "file": "ca/sir_newtone.json",
         "status": "unlinked",
@@ -67,6 +83,14 @@
         "completed": 0,
         "total": 0,
         "updatedAt": "2026-09-01T06:36:44.801Z",
+        "error": "Account not found (404)"
+      },
+      "clog": {
+        "file": "clog/sir_newtone.json",
+        "status": "unlinked",
+        "obtained": 0,
+        "total": 0,
+        "updatedAt": "2026-12-26T02:47:44.899Z",
         "error": "Account not found (404)"
       }
     },
@@ -77,9 +101,14 @@
       "totalXp": 65771811,
       "totalLevel": 1938,
       "skills99": 0,
-      "lastChecked": "2026-12-26T02:16:27.248Z",
+      "lastChecked": "2026-12-26T02:47:44.899Z",
       "lastChanged": "2026-11-24T12:20:32.611Z",
       "status": "ok",
+      "activities": {
+        "file": "activities/gloryyy_boy.json",
+        "tracked": 42,
+        "updatedAt": "2026-12-26T02:47:44.899Z"
+      },
       "ca": {
         "file": "ca/gloryyy_boy.json",
         "status": "unlinked",
@@ -89,6 +118,14 @@
         "total": 0,
         "updatedAt": "2026-08-24T13:14:22.950Z",
         "error": "Account not found (404)"
+      },
+      "clog": {
+        "file": "clog/gloryyy_boy.json",
+        "status": "unlinked",
+        "obtained": 0,
+        "total": 0,
+        "updatedAt": "2026-12-26T02:47:44.899Z",
+        "error": "Account not found (404)"
       }
     },
     {
@@ -96,11 +133,12 @@
       "type": "gim",
       "file": "iron_razekai.json",
       "totalXp": 255546219,
-      "totalLevel": 2251,
-      "skills99": 10,
-      "lastChecked": "2026-12-26T02:16:27.248Z",
+      "totalLevel": 0,
+      "skills99": 0,
+      "lastChecked": "2026-12-26T02:47:44.899Z",
       "lastChanged": "2026-12-26T01:12:55.445Z",
-      "status": "ok",
+      "status": "error",
+      "error": "502",
       "ca": {
         "file": "ca/iron_razekai.json",
         "status": "ok",
@@ -109,6 +147,13 @@
         "completed": 297,
         "total": 655,
         "updatedAt": "2026-11-06T05:13:48.132Z"
+      },
+      "clog": {
+        "file": "clog/iron_razekai.json",
+        "status": "ok",
+        "obtained": 554,
+        "total": 1738,
+        "updatedAt": "2026-12-26T02:47:44.899Z"
       }
     },
     {
@@ -118,9 +163,14 @@
       "totalXp": 314129757,
       "totalLevel": 2305,
       "skills99": 12,
-      "lastChecked": "2026-12-26T02:16:27.248Z",
+      "lastChecked": "2026-12-26T02:47:44.899Z",
       "lastChanged": "2026-11-06T10:13:24.461Z",
       "status": "ok",
+      "activities": {
+        "file": "activities/wuckedenergy.json",
+        "tracked": 66,
+        "updatedAt": "2026-12-26T02:47:44.899Z"
+      },
       "ca": {
         "file": "ca/wuckedenergy.json",
         "status": "unlinked",
@@ -129,6 +179,14 @@
         "completed": 0,
         "total": 0,
         "updatedAt": "2026-08-24T13:14:24.500Z",
+        "error": "Account not found (404)"
+      },
+      "clog": {
+        "file": "clog/wuckedenergy.json",
+        "status": "unlinked",
+        "obtained": 0,
+        "total": 0,
+        "updatedAt": "2026-12-26T02:47:44.899Z",
         "error": "Account not found (404)"
       }
     },
@@ -139,9 +197,14 @@
       "totalXp": 130503765,
       "totalLevel": 2028,
       "skills99": 6,
-      "lastChecked": "2026-12-26T02:16:27.248Z",
+      "lastChecked": "2026-12-26T02:47:44.899Z",
       "lastChanged": "2026-07-18T12:26:42.702Z",
       "status": "ok",
+      "activities": {
+        "file": "activities/toke_feend.json",
+        "tracked": 18,
+        "updatedAt": "2026-12-26T02:47:44.899Z"
+      },
       "ca": {
         "file": "ca/toke_feend.json",
         "status": "unlinked",
@@ -150,6 +213,14 @@
         "completed": 0,
         "total": 0,
         "updatedAt": "2026-08-24T13:14:25.260Z",
+        "error": "Account not found (404)"
+      },
+      "clog": {
+        "file": "clog/toke_feend.json",
+        "status": "unlinked",
+        "obtained": 0,
+        "total": 0,
+        "updatedAt": "2026-12-26T02:47:44.899Z",
         "error": "Account not found (404)"
       }
     },
@@ -160,9 +231,14 @@
       "totalXp": 60573759,
       "totalLevel": 1942,
       "skills99": 0,
-      "lastChecked": "2026-12-26T02:16:27.248Z",
+      "lastChecked": "2026-12-26T02:47:44.899Z",
       "lastChanged": "2026-11-15T10:11:54.765Z",
       "status": "ok",
+      "activities": {
+        "file": "activities/cdesafetcam.json",
+        "tracked": 31,
+        "updatedAt": "2026-12-26T02:47:44.899Z"
+      },
       "ca": {
         "file": "ca/cdesafetcam.json",
         "status": "ok",
@@ -171,6 +247,13 @@
         "completed": 99,
         "total": 655,
         "updatedAt": "2026-10-20T15:20:50.381Z"
+      },
+      "clog": {
+        "file": "clog/cdesafetcam.json",
+        "status": "ok",
+        "obtained": 303,
+        "total": 1738,
+        "updatedAt": "2026-12-26T02:47:44.899Z"
       }
     },
     {
@@ -180,9 +263,14 @@
       "totalXp": 19017142,
       "totalLevel": 1539,
       "skills99": 0,
-      "lastChecked": "2026-12-26T02:16:27.248Z",
+      "lastChecked": "2026-12-26T02:47:44.899Z",
       "lastChanged": "2026-04-28T08:48:50.741Z",
       "status": "ok",
+      "activities": {
+        "file": "activities/savage32fe.json",
+        "tracked": 10,
+        "updatedAt": "2026-12-26T02:47:44.899Z"
+      },
       "ca": {
         "file": "ca/savage32fe.json",
         "status": "unlinked",
@@ -191,6 +279,14 @@
         "completed": 0,
         "total": 0,
         "updatedAt": "2026-11-18T16:13:52.789Z",
+        "error": "Account not found (404)"
+      },
+      "clog": {
+        "file": "clog/savage32fe.json",
+        "status": "unlinked",
+        "obtained": 0,
+        "total": 0,
+        "updatedAt": "2026-12-26T02:47:44.899Z",
         "error": "Account not found (404)"
       }
     }

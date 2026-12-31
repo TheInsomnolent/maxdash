@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T11:11:15.096Z",
+  "generatedAt": "2026-12-31T12:17:00.601Z",
   "skills": [
     "Overall",
     "Attack",
@@ -32,11 +32,11 @@
       "rsn": "Insomnolennt",
       "type": "main",
       "file": "insomnolennt.json",
-      "totalXp": 268421848,
+      "totalXp": 268467387,
       "totalLevel": 2261,
       "skills99": 12,
-      "lastChecked": "2026-12-31T11:11:15.096Z",
-      "lastChanged": "2026-12-30T11:11:17.740Z",
+      "lastChecked": "2026-12-31T12:17:00.601Z",
+      "lastChanged": "2026-12-31T12:17:00.601Z",
       "status": "ok",
       "activities": {
         "file": "activities/insomnolennt.json",
@@ -67,7 +67,7 @@
       "totalXp": 25126529,
       "totalLevel": 1654,
       "skills99": 0,
-      "lastChecked": "2026-12-31T11:11:15.096Z",
+      "lastChecked": "2026-12-31T12:17:00.601Z",
       "lastChanged": "2026-10-05T05:34:12.519Z",
       "status": "ok",
       "activities": {
@@ -101,7 +101,7 @@
       "totalXp": 65771811,
       "totalLevel": 1938,
       "skills99": 0,
-      "lastChecked": "2026-12-31T11:11:15.096Z",
+      "lastChecked": "2026-12-31T12:17:00.601Z",
       "lastChanged": "2026-11-24T12:20:32.611Z",
       "status": "ok",
       "activities": {
@@ -135,7 +135,7 @@
       "totalXp": 256172678,
       "totalLevel": 2251,
       "skills99": 10,
-      "lastChecked": "2026-12-31T11:11:15.096Z",
+      "lastChecked": "2026-12-31T12:17:00.601Z",
       "lastChanged": "2026-12-31T05:13:15.973Z",
       "status": "ok",
       "activities": {
@@ -167,7 +167,7 @@
       "totalXp": 314129757,
       "totalLevel": 2305,
       "skills99": 12,
-      "lastChecked": "2026-12-31T11:11:15.096Z",
+      "lastChecked": "2026-12-31T12:17:00.601Z",
       "lastChanged": "2026-11-06T10:13:24.461Z",
       "status": "ok",
       "activities": {
@@ -201,7 +201,7 @@
       "totalXp": 130503765,
       "totalLevel": 2028,
       "skills99": 6,
-      "lastChecked": "2026-12-31T11:11:15.096Z",
+      "lastChecked": "2026-12-31T12:17:00.601Z",
       "lastChanged": "2026-07-18T12:26:42.702Z",
       "status": "ok",
       "activities": {
@@ -235,7 +235,7 @@
       "totalXp": 60573759,
       "totalLevel": 1942,
       "skills99": 0,
-      "lastChecked": "2026-12-31T11:11:15.096Z",
+      "lastChecked": "2026-12-31T12:17:00.601Z",
       "lastChanged": "2026-11-15T10:11:54.765Z",
       "status": "ok",
       "activities": {
@@ -265,11 +265,12 @@
       "type": "gim",
       "file": "savage32fe.json",
       "totalXp": 19017142,
-      "totalLevel": 1539,
+      "totalLevel": 0,
       "skills99": 0,
-      "lastChecked": "2026-12-31T11:11:15.096Z",
+      "lastChecked": "2026-12-31T12:17:00.601Z",
       "lastChanged": "2026-04-28T08:48:50.741Z",
-      "status": "ok",
+      "status": "error",
+      "error": "502",
       "activities": {
         "file": "activities/savage32fe.json",
         "tracked": 10,

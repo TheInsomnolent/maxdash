@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T01:13:39.449Z",
+  "generatedAt": "2027-01-01T02:17:05.738Z",
   "skills": [
     "Overall",
     "Attack",
@@ -35,7 +35,7 @@
       "totalXp": 268577173,
       "totalLevel": 2261,
       "skills99": 12,
-      "lastChecked": "2027-01-01T01:13:39.449Z",
+      "lastChecked": "2027-01-01T02:17:05.738Z",
       "lastChanged": "2027-01-01T01:13:39.449Z",
       "status": "ok",
       "activities": {
@@ -67,7 +67,7 @@
       "totalXp": 25126529,
       "totalLevel": 1654,
       "skills99": 0,
-      "lastChecked": "2027-01-01T01:13:39.449Z",
+      "lastChecked": "2027-01-01T02:17:05.738Z",
       "lastChanged": "2026-10-05T05:34:12.519Z",
       "status": "ok",
       "activities": {
@@ -101,7 +101,7 @@
       "totalXp": 65771811,
       "totalLevel": 1938,
       "skills99": 0,
-      "lastChecked": "2027-01-01T01:13:39.449Z",
+      "lastChecked": "2027-01-01T02:17:05.738Z",
       "lastChanged": "2026-11-24T12:20:32.611Z",
       "status": "ok",
       "activities": {
@@ -133,12 +133,11 @@
       "type": "gim",
       "file": "iron_razekai.json",
       "totalXp": 256172678,
-      "totalLevel": 0,
-      "skills99": 0,
-      "lastChecked": "2027-01-01T01:13:39.449Z",
+      "totalLevel": 2251,
+      "skills99": 10,
+      "lastChecked": "2027-01-01T02:17:05.738Z",
       "lastChanged": "2026-12-31T05:13:15.973Z",
-      "status": "error",
-      "error": "502",
+      "status": "ok",
       "activities": {
         "file": "activities/iron_razekai.json",
         "tracked": 70,
@@ -168,7 +167,7 @@
       "totalXp": 314129757,
       "totalLevel": 2305,
       "skills99": 12,
-      "lastChecked": "2027-01-01T01:13:39.449Z",
+      "lastChecked": "2027-01-01T02:17:05.738Z",
       "lastChanged": "2026-11-06T10:13:24.461Z",
       "status": "ok",
       "activities": {
@@ -202,7 +201,7 @@
       "totalXp": 130503765,
       "totalLevel": 2028,
       "skills99": 6,
-      "lastChecked": "2027-01-01T01:13:39.449Z",
+      "lastChecked": "2027-01-01T02:17:05.738Z",
       "lastChanged": "2026-07-18T12:26:42.702Z",
       "status": "ok",
       "activities": {
@@ -236,7 +235,7 @@
       "totalXp": 60573759,
       "totalLevel": 1942,
       "skills99": 0,
-      "lastChecked": "2027-01-01T01:13:39.449Z",
+      "lastChecked": "2027-01-01T02:17:05.738Z",
       "lastChanged": "2026-11-15T10:11:54.765Z",
       "status": "ok",
       "activities": {
@@ -266,12 +265,11 @@
       "type": "gim",
       "file": "savage32fe.json",
       "totalXp": 19017142,
-      "totalLevel": 0,
+      "totalLevel": 1539,
       "skills99": 0,
-      "lastChecked": "2027-01-01T01:13:39.449Z",
+      "lastChecked": "2027-01-01T02:17:05.738Z",
       "lastChanged": "2026-04-28T08:48:50.741Z",
-      "status": "error",
-      "error": "502",
+      "status": "ok",
       "activities": {
         "file": "activities/savage32fe.json",
         "tracked": 10,
